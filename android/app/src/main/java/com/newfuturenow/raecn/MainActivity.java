@@ -1,4 +1,4 @@
-package com.newfuturenowstudios.raecn;
+package com.newfuturenow.raecn;
 
 import android.app.Activity;
 import android.os.Bundle;

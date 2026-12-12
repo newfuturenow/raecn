@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.newfuturenowstudios.raecn"
+    namespace = "com.newfuturenow.raecn"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.newfuturenowstudios.raecn"
+        applicationId = "com.newfuturenow.raecn"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

@@ -24,4 +24,4 @@ libraries, to keep the first build simple.
 - Copy to clipboard and "Download image" may not work inside a WebView; the page falls back
   to a text box and "press and hold the picture". Hooking up Android's share sheet is a small
   next step.
-- Package name `com.newfuturenowstudios.raecn`, version 1.0.0 (code 1).
+- Package name `com.newfuturenow.raecn`, version 1.0.0 (code 1).
