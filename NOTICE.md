@@ -24,8 +24,9 @@ its protocol.
 | PyVISA (optional) | MIT |
 | pytest, Ruff (development) | MIT |
 
-The browser version loads the IBM Plex Sans fonts from Google Fonts (SIL Open Font Licence);
-the Android version does not load them and uses the phone's fonts.
+The browser and Android versions embed the IBM Plex Sans and IBM Plex Sans Condensed fonts
+(Copyright IBM Corp., SIL Open Font License 1.1, https://openfontlicense.org) directly in the
+page, so neither loads anything from another server.
 
 ## Data and trademarks
 Material properties, experimental results and part specifications are facts taken from the

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- The browser sandbox now embeds its IBM Plex fonts instead of loading them from Google Fonts,
+  so it makes no requests to other servers. The Android app now uses the same fonts.
+
 ## 1.0.0 — complete first release (Dec 2026)
 - Heat instead?: a thermoelectric module on a warm surface with a heat sink, compared with the
   vibration harvester. The Marlow TG12-4 model reproduces its datasheet rows exactly; the
