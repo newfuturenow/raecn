@@ -1,5 +1,7 @@
 # RAECN — energy-harvesting sandbox with an honest energy ledger
 
+**Try it in your browser, nothing to install: https://newfuturenow.github.io/raecn/**
+
 RAECN simulates vibration energy harvesters, from the vibration source through the transducer
 and circuit to the device being powered. Every joule is accounted for: energy in = stored +
 lost + delivered, checked at every time step. A run whose books don't balance is rejected.
