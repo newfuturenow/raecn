@@ -1,0 +1,113 @@
+name: Build Android (APK + AAB)
+
+# Builds the RAECN Android app (offline, no INTERNET permission). Run on demand from the
+# Actions tab. Produces:
+#   • an installable debug APK, with no secrets needed, for testing on your phone;
+#   • a signed release AAB (Google Play) + APK (Amazon) when the keystore secrets are set
+#     (see SIGNING.md, which can all be done from a phone).
+# Download results from the finished run's "Artifacts" section.
+#
+# appId: com.newfuturenow.raecn · no Google Play Services, so one build serves Google Play
+# and Amazon Fire.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'Version code (whole number, must go up each release)'
+        required: true
+        default: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      # Rebuild the sandbox page and copy it into the app, so the app always matches the web version.
+      - name: Build the sandbox page into the app
+        run: |
+          python tools/build_web.py
+          python tools/build_android_assets.py
+
+      - name: Build debug APK
+        working-directory: android
+        run: >
+          gradle assembleDebug --no-daemon
+          -PversionCode=${{ github.event.inputs.version_code }}
+          -PversionName=${{ github.event.inputs.version_name }}
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RAECN-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Check for keystore secret
+        id: keycheck
+        env:
+          KS: ${{ secrets.KEYSTORE_FILE }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No KEYSTORE_FILE secret set, so the signed release build was skipped. See SIGNING.md."
+          fi
+
+      - name: Decode keystore
+        if: steps.keycheck.outputs.present == 'true'
+        env:
+          KS: ${{ secrets.KEYSTORE_FILE }}
+        run: echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Build signed release AAB + APK
+        if: steps.keycheck.outputs.present == 'true'
+        working-directory: android
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: >
+          gradle bundleRelease assembleRelease --no-daemon
+          -PversionCode=${{ github.event.inputs.version_code }}
+          -PversionName=${{ github.event.inputs.version_name }}
+
+      - name: Upload release AAB (Google Play)
+        if: steps.keycheck.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: RAECN-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Upload release APK (Amazon Appstore)
+        if: steps.keycheck.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: RAECN-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
