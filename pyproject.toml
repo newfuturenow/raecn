@@ -29,6 +29,11 @@ dependencies = [
     "altair>=5",
 ]
 
+[project.urls]
+Homepage = "https://github.com/newfuturenow/raecn"
+Issues = "https://github.com/newfuturenow/raecn/issues"
+Studio = "https://newfuturenowstudios.com"
+
 [project.optional-dependencies]
 performance = ["numba>=0.58"]
 hardware = ["pyserial>=3.5", "pyvisa>=1.13"]

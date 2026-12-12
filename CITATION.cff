@@ -5,6 +5,8 @@ type: software
 version: 1.0.0
 date-released: 2026-12-10
 license: MIT
+repository-code: "https://github.com/newfuturenow/raecn"
+url: "https://github.com/newfuturenow/raecn"
 authors:
   - given-names: "Justin"
     family-names: "Coup"
