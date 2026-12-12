@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RAECN" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#0E7C6B</item>
+        <item name="android:windowBackground">@color/raecn_bg</item>
+    </style>
+    <color name="raecn_bg">#F4F6F5</color>
+    <color name="ic_launcher_background">#0E7C6B</color>
+</resources>

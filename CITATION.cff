@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use RAECN in research, please cite it as below, and cite the papers whose models it implements (see docs/VALIDATION.md)."
+title: "RAECN: an energy-harvesting sandbox with an energy ledger"
+type: software
+version: 1.0.0
+date-released: 2026-12-10
+license: MIT
+authors:
+  - given-names: "Justin"
+    family-names: "Coup"
+    affiliation: "New Future Now Studios"
+    website: "https://newfuturenowstudios.com"
+keywords:
+  - energy harvesting
+  - piezoelectric
+  - electromagnetic
+  - vibration
+  - simulation
