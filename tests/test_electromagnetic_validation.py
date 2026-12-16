@@ -8,8 +8,9 @@ Abstract: 30 % of the power supplied by the environment reaches the load.
 
 Coupling is identified from Q_e: G^2 = (R_L + R_C) * 2 pi m f / Q_e, and scaled with turns.
 What RAECN reproduces: the efficiency, and that best-load power is the same for every coil.
-What it does not: the absolute power (about 34 % low), because the quality factors were
-measured at 20 mg, a third of the test level, and the paper's decay tests give Q of 274-520.
+What it does not: the absolute power (38-51 % low at the measured loads, about 34 % low at
+the best load), because the quality factors were measured at 20 mg, a third of the test level,
+and the paper's decay tests give Q of 274-520.
 These tests pin both, so the known gap cannot drift unnoticed."""
 from dataclasses import replace
 

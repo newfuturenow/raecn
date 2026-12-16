@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Documentation correction: against Beeby et al. 2007, absolute power is 38-51 % low at the
+  measured loads. The ~34 % quoted before applies only at RAECN's own best load. No model change.
 - The browser sandbox now embeds its IBM Plex fonts instead of loading them from Google Fonts,
   so it makes no requests to other servers. The Android app now uses the same fonts.
 
@@ -112,7 +114,7 @@
 - Magnet-and-coil experiment (partial validation): Beeby et al. 2007 micro-generator. Coupling
   identified from the published Q_e. Matches the stated ~30 % efficiency (31-33 %) and the
   measured result that best-load power is the same for all three coils (±2 % vs ±1.3 %
-  measured). Absolute power is ~34 % low; the cause is documented and the gap is pinned by a
+  measured). Absolute power is ~34 % low at the best load; the cause is documented and the gap is pinned by a
   test. New preset.
 - Magnet-and-coil temperature: copper resistance +0.393 %/°C from 20 °C (IACS), N-grade NdFeB
   remanence -0.12 %/°C (so Bl falls equally); warning above the magnets' 80 °C rating.

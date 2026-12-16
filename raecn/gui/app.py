@@ -169,7 +169,8 @@ with st.expander("How far can you trust this?"):
         "9.3 g; 1.1–31 mW at 0.25–2 g | 98 / 196 nF; 32.9 Hz; power within 15–25 % after "
         "damping calibration |\n"
         "| Magnet-and-coil micro-generator (Beeby et al. 2007), partial | ~30 % efficiency; "
-        "same power from three coils | 31–33 %; same within ±2 %; absolute power ~34 % low |")
+        "same power from three coils | 31–33 %; same within ±2 %; absolute power 38–51 % low at "
+        "the measured loads (~34 % at RAECN's best load) |")
     st.caption("Energy books balance at every step; rectifier, SSHI, random-vibration and "
                "coil-link results match closed-form theory; tightening the solver 100× changes "
                "results by under 0.2 %. Limits: damping is the same at every amplitude, lumped "
