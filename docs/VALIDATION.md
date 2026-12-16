@@ -48,7 +48,7 @@ coil inductance or coupling is published, so this is a consistency check, not an
 | Q_T from Q_m and Q_e | 119 | 118.7 | consistent |
 | Share of input power reaching the load | ~30 % | 31-33 % | match |
 | Best-load power, coil A/B/C | 44.7 / 45.8 / 45.7 µW (±1.3 %) | 30.2 / 30.5 / 29.2 µW (±2 %) | shape matches |
-| Absolute power at 0.59 m/s² (read as RMS) | 44.7-45.8 µW | 27-28 µW at the measured loads | ~34-40 % low |
+| Absolute power at 0.59 m/s² (read as RMS) | 44.7-45.8 µW | 27.1 / 22.5 / 28.4 µW (coil A/B/C) at the measured loads | 38-51 % low (32-36 % low at RAECN's best loads) |
 
 The absolute gap is expected: the Q values were measured at 20 mg, a third of the test level,
 and the paper's own decay tests give Q from 274 to 520, so damping depends on amplitude. The

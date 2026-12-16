@@ -58,7 +58,7 @@ test (a lab test plan) and recalibrate from the lab's results.
 | Same, peak voltage at 470 Ω and 1 MΩ | 0.15 / 11.0 V/g measured | 0.149 / 11.14 V/g |
 | Higher bending modes | clamped-free roots 1.8751, 4.6941, 7.8548, 10.9955 | 1e-6 |
 | Mide PPA-1011 / PPA-2011 (commercial) | datasheet capacitance, resonance vs tip mass, power at 0.25-2 g | capacitance and 9.3 g resonance within 2-3 %; power rows within 15-25 % after damping calibration |
-| Magnet-and-coil micro-generator (partial) | Beeby et al. 2007: ~30 % efficiency; equal best-load power for three coils | 31-33 %; equal within ±2 %; absolute power ~34 % low (documented) |
+| Magnet-and-coil micro-generator (partial) | Beeby et al. 2007: ~30 % efficiency; equal best-load power for three coils | 31-33 %; equal within ±2 %; absolute power ~34 % low at RAECN's best load, 38-51 % low at the measured loads (documented) |
 | Temperature data | reproduces the source tables and fits exactly at their points | 1e-12 |
 | Rectifier and SSHI DC voltage | Guyomar / Lefeuvre closed forms (weak coupling) | 0.05 % and 0.2 % |
 | Random vibration absorbed power | band-limited white-noise theory (→ m·G/4) | within statistical scatter (6 %) |
@@ -76,7 +76,7 @@ See `docs/VALIDATION.md` for the details.
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                          # 158 tests; browser-twin tests need Node.js
+pytest -q                          # 160 tests; browser-twin tests need Node.js
 streamlit run raecn/gui/app.py     # run from the repo root for the dark theme
 python tools/build_web.py          # rebuild web/RAECN_Sandbox.html after editing web/
 ```

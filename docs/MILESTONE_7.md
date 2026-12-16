@@ -2,7 +2,8 @@
 
 ## Experiment
 Beeby et al. 2007 is reproduced as far as its published parameters allow (see VALIDATION.md):
-efficiency and coil-invariance match; absolute power is ~34 % low for a documented reason.
+efficiency and coil-invariance match; absolute power is 38-51 % low at
+the measured loads (~34 % at RAECN's best load) for a documented reason.
 
 ## Audit findings and what was done
 | Finding | Risk | Action |

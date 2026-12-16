@@ -198,7 +198,8 @@ PRESETS = {
         name="Mistuned", vibration_freq_hz=800.0, resonant_freq_hz=950.0),
     # Beeby et al., J. Micromech. Microeng. 17 (2007) 1257, coil C. Coupling identified from the
     # published Q_e (Khan et al. 2014 method); 0.59 m/s^2 taken as RMS. Partial validation:
-    # see docs/VALIDATION.md (shape and efficiency match; absolute power ~34% low).
+    # see docs/VALIDATION.md (shape and efficiency match; absolute power 38-51% low at the
+    # measured loads, ~34% low at the best load).
     "Magnet & coil: Beeby 2007 micro-generator (52 Hz)": Scenario(
         name="Beeby 2007 micro-generator", mass_g=0.66, resonant_freq_hz=53.2,
         quality_factor=232.0, coupling_bl=0.5164618590158621 * 2300 / 600,
